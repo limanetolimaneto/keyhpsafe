@@ -2,8 +2,8 @@ import { useContent } from "../context/ContentContext";
 import { motion } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
 
-// COMPONENTE PAREA TESTES
-import Test from "../tests/Test";
+
+// import Test from "../tests/Test";
 
 import Occurrence from '../pages/content/occurrences/Occurrence';
 import ListOccurrence from '../pages/content/occurrences/ListOccurrence';
@@ -103,7 +103,7 @@ export default function Content() {
         {/* Renders the Popup component (an auxiliary screen for extra features). */}
             
             
-            {menu === 'test' && (
+            {/* {menu === 'test' && (
                 <motion.div 
                     className="content-main"
                     initial={{ opacity: 0 }} 
@@ -111,7 +111,7 @@ export default function Content() {
                     transition={{ duration: 0.1 }}>
                     <Test />
                 </motion.div>
-            )}
+            )} */}
             {menu === 'default' && (
                 <motion.div 
                     className="content-main"

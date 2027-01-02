@@ -93,7 +93,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        // Apagar na ordem inversa para evitar erros com constraints
+        Schema::dropIfExists('reports');
         Schema::dropIfExists('entities');
         Schema::dropIfExists('entities_type');
         Schema::dropIfExists('entities_group');

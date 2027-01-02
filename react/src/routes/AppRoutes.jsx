@@ -5,7 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "../pages/Home";
 import Desktop from "../pages/Desktop";
 import Dashboard from "../pages/content/dashboard/Dashboard";
-import Test from "../tests/Test";
+// import Test from "../tests/Test";
 
 // Context provider
 import { ContentProvider } from "../context/ContentContext";
@@ -19,7 +19,7 @@ const AppRoutes = () => {
             <Route path="/" element={<Home />} />
             <Route path="/desktop" element={<ContentProvider><Desktop /></ContentProvider>} />
             <Route path="/dashboard" element={<Dashboard/>} />
-            <Route path="/test" element={<Test/>} />
+            {/* <Route path="/test" element={<Test/>} /> */}
         </Routes>
     </Router>
   );

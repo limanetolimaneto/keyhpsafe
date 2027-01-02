@@ -129,12 +129,19 @@ return new class extends Migration {
 
     public function down(): void
     {
-        // Apagar na ordem inversa para evitar erros com constraints
-        Schema::dropIfExists('levels');
+        // Remover primeiro as FKs de users que apontam para outras tabelas
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['level_id']);
+            $table->dropForeign(['default_region']);
+        });
+
+        // Remover as tabelas dependentes
         Schema::dropIfExists('incidents');
         Schema::dropIfExists('categories');
+        Schema::dropIfExists('levels');
         Schema::dropIfExists('regions');
         Schema::dropIfExists('users');
-        Schema::dropIfExists('projects');
+        Schema::dropIfExists('project');
+        Schema::dropIfExists('personal_access_tokens');
     }
 };

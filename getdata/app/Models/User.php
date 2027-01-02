@@ -88,7 +88,11 @@ class User extends Authenticatable
         // Verifica se o banco foi realmente configurado
         if (config("database.connections.tenant")) {
             $this->connection = 'tenant';
-            config(['database.connections.tenant.database' => $name]);
+            $database = str_starts_with($name, 'keyhpsaf_')
+                ? $name
+                : 'keyhpsaf_' . $name;
+
+            config(['database.connections.tenant.database' => $database]);
         } else {
             throw new \Exception("Conexão 'tenant' não configurada corretamente.");
         }

@@ -19,7 +19,7 @@ use App\Models\Report;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 
-class FirstSeeder extends Seeder
+class EmmaSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -29,7 +29,7 @@ class FirstSeeder extends Seeder
     public function run()
     {
         //  PROJECT ===========================================================
-            DB::table('project')->insert([
+            DB::connection('tenant')->table('project')->insert([
                 'projectname' => 'Emma',
                 'projectdescription' => 'Emmas Project' ,
                 'databasename' => 'getdata_1',
@@ -38,58 +38,58 @@ class FirstSeeder extends Seeder
         //  PROJECT ===========================================================
 
         //  USERS =============================================================
-            DB::statement('SET FOREIGN_KEY_CHECKS=0;'); // Desativa validação de FK
-            DB::table('users')->insert([
+            // DB::statement('SET FOREIGN_KEY_CHECKS=0;'); // Desativa validação de FK
+            DB::connection('tenant')->table('users')->insert([
                 [
                     'name' => 'admin',
                     'email' => 'admin@email.com',
                     'password' => Hash::make('123'),
                     'status' => 1,
-                    'level_id' => 1,
+                    'level_id' => null,
                     'project'=>'Emma',
                     'ownership'=>'native',
                     'db_name' => 'getdata_1',
                     'regions_ids' => json_encode([1,2,3,4]),
-                    'default_region' => 1,
+                    'default_region' => null,
                 ],
                 [
                     'name' => 'coordinator',
                     'email' => 'coordinator@email.com',
                     'password' => Hash::make('123'),
                     'status' => 1,
-                    'level_id' => 2,
+                    'level_id' => null,
                     'project'=>'Emma',
                     'ownership'=>'native',
                     'db_name' => 'getdata_1',
                     'regions_ids' => json_encode([1,2,4]),
-                    'default_region' => 1,
+                    'default_region' => null,
                 ],
                 [
                     'name' => 'reporter',
                     'email' => 'reporter@email.com',
                     'password' => Hash::make('123'),
                     'status' => 1,
-                    'level_id' => 3,
+                    'level_id' => null,
                     'project'=>'Emma',
                     'ownership'=>'native',
                     'db_name' => 'getdata_1',
                     'regions_ids' => json_encode([1,4]),
-                    'default_region' => 1,
+                    'default_region' => null,
                 ],
                 [
                     'name' => 'viewer',
                     'email' => 'viewer@email.com',
                     'password' => Hash::make('123'),
                     'status' => 1,
-                    'level_id' => 4,
+                    'level_id' => null,
                     'project'=>'Emma',
                     'ownership'=>'native',
                     'db_name' => 'getdata_1',
                     'regions_ids' => json_encode([1]),
-                    'default_region' => 1,
+                    'default_region' => null,
                 ],
             ]);
-            DB::statement('SET FOREIGN_KEY_CHECKS=1;'); // Reativa validação de FK
+            // DB::statement('SET FOREIGN_KEY_CHECKS=1;'); // Reativa validação de FK
         //  USERS =============================================================
 
         //  REGIONS ===========================================================
@@ -830,6 +830,25 @@ class FirstSeeder extends Seeder
                 ]
             ]);
         //  LEVELS ============================================================
+
+        //  UPDATE USERS LEVELS ==============================================
+            $usersLevels = [
+                1 => 1, // admin
+                2 => 2, // coordinator
+                3 => 3, // reporter
+                4 => 4, // viewer
+            ];
+
+            foreach ($usersLevels as $userId => $levelId) {
+                DB::connection('tenant')
+                    ->table('users')
+                    ->where('id', $userId)
+                    ->update([
+                        'level_id' => $levelId,
+                        'default_region' => 1,
+                    ]);
+            }
+        //  UPDATE USERS LEVELS ==============================================
 
         //  ENTITIES_GROUP ====================================================
             $entities_group = [

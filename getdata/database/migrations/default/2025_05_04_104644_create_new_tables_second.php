@@ -164,11 +164,13 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('persons');
-        Schema::dropIfExists('notification_responses');
-        Schema::dropIfExists('notifications');
-        Schema::dropIfExists('occurrences');
-        Schema::dropIfExists('pre_occurrences');
-        Schema::dropIfExists('medias');
+        Schema::withoutForeignKeyConstraints(function () {
+            Schema::dropIfExists('persons');
+            Schema::dropIfExists('notification_responses');
+            Schema::dropIfExists('notifications');
+            Schema::dropIfExists('occurrences');
+            Schema::dropIfExists('pre_occurrences');
+            Schema::dropIfExists('medias');
+        });
     }
 };

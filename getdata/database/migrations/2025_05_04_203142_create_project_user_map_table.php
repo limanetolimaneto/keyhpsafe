@@ -52,6 +52,8 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('project_user_map');
+        Schema::dropIfExists('projects');
+        Schema::dropIfExists('public_region');
+        Schema::dropIfExists('map');
     }
 };
